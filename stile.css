@@ -41,7 +41,7 @@ label,.lb{display:block;font-size:15px;font-weight:500;color:var(--mut);margin-b
 #av .e{background:var(--giub);color:var(--giu)}
 #tab{margin-top:14px;display:grid}
 .rg{display:grid;grid-template-columns:96px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:60px;border-top:1px solid var(--ln)}
-.rg.g5{border-top-width:1px}.rg .s{display:flex;align-items:center;gap:8px;font-weight:700;font-size:21px}.rg .t{font-size:14px;border-radius:8px;padding:3px 7px;background:var(--btn);color:var(--bt)}.rg .t.v{background:var(--sab);color:#14120f}
+.rg .m{grid-column:1/-1;margin-top:-6px;padding-bottom:10px;font-size:15px;color:var(--mut);overflow-wrap:anywhere}.rg .s{display:flex;align-items:center;gap:8px;font-weight:700;font-size:21px}.rg .t{font-size:14px;border-radius:8px;padding:3px 7px;background:var(--btn);color:var(--bt)}.rg .t.v{background:var(--sab);color:#14120f}
 .rg .a{font-size:30px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.rg .a.no{font-size:17px;color:var(--giu);letter-spacing:0}
 .pill{border-radius:99px;padding:7px 13px;font-weight:700;font-size:16px;white-space:nowrap;border:1.5px solid var(--ln)}.pill.giu{background:var(--giub);color:var(--giu);border-color:transparent}.pill.su{background:var(--sub);color:var(--su);border-color:transparent}
 .cap{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:8px;font-size:15px;color:var(--mut);padding-bottom:6px}
