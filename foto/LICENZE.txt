@@ -1,0 +1,3 @@
+Lettura delle foto
+- PP-OCRv4 (trova.onnx, leggi.onnx, segni.txt): PaddlePaddle, licenza Apache 2.0, https://github.com/PaddlePaddle/PaddleOCR
+- ONNX Runtime Web (ort*): Microsoft, licenza MIT, https://github.com/microsoft/onnxruntime
