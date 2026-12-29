@@ -22,7 +22,7 @@ async function esamina(t){const m=/(?:^|#|\s)([UA])\.([A-Za-z0-9_-]{40,})\s*$/.e
  try{const r=await fetch('revoche.json',{cache:'no-store'});if(r.ok&&(await r.json()).includes(id))throw{no:1}}catch(e){if(e?.no)throw'Il tuo accesso è stato disattivato. Contatta Ibra.'}
  return{t:m[0].replace(/^[#\s]/,''),K,nome,scade}}
 async function entra(t){const a=await esamina(t);let q;
- try{const r=await fetch('app.bin?v=e187811d');if(!r.ok)throw 0;const x=new Uint8Array(await r.arrayBuffer()),k=await S.importKey('raw',a.K,'AES-GCM',false,['decrypt']);q=JSON.parse(new TextDecoder().decode(await S.decrypt({name:'AES-GCM',iv:x.slice(0,12)},k,x.slice(12))))}
+ try{const r=await fetch('app.bin?v=5602175c');if(!r.ok)throw 0;const x=new Uint8Array(await r.arrayBuffer()),k=await S.importKey('raw',a.K,'AES-GCM',false,['decrypt']);q=JSON.parse(new TextDecoder().decode(await S.decrypt({name:'AES-GCM',iv:x.slice(0,12)},k,x.slice(12))))}
  catch(e){throw e?.name==='OperationError'?'Questo link non è più valido. Chiedine uno nuovo a Ibra.':'Non riesco a caricare il sito. Controlla la connessione e riprova.'}
  scrivi(CH,a.t);window.ACCESSO={nome:a.nome,scade:a.scade,firma:a.firma};document.body.innerHTML=q.html;
  for(const c of q.js)await new Promise((ok,no)=>{const s=document.createElement('script'),u=URL.createObjectURL(new Blob([c],{type:'text/javascript'}));s.src=u;s.onload=()=>{URL.revokeObjectURL(u);ok()};s.onerror=no;document.body.append(s)})}

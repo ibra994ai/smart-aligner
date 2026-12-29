@@ -1,4 +1,4 @@
-const V='sa-8900004d22',F=["./","app.bin?v=e187811d","font/h400.woff2","font/h500.woff2","font/h700.woff2","img/icona-192.png","img/icona-512.png","img/logo.png","lib/pdf.min.js","lib/pdf.worker.min.js","manifest.webmanifest","porta.js?v=e187811d","revoche.json","stile.css?v=e187811d"];
+const V='sa-15bc89d7e5',F=["./","app.bin?v=5602175c","font/h400.woff2","font/h500.woff2","font/h700.woff2","img/icona-192.png","img/icona-512.png","img/logo.png","lib/pdf.min.js","lib/pdf.worker.min.js","manifest.webmanifest","porta.js?v=5602175c","revoche.json","stile.css?v=5602175c"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('sa-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==self.location.origin)return;
