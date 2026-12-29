@@ -1,7 +1,7 @@
-const V='sa-e5298c5056',F=["./","app.bin","font/h400.woff2","font/h500.woff2","font/h700.woff2","img/icona-192.png","img/icona-512.png","img/logo.png","index.html","lib/pdf.min.js","lib/pdf.worker.min.js","manifest.webmanifest","porta.js","revoche.json","stile.css"];
+const V='sa-b4ee103af5',F=["./","app.bin?v=39049d7e","font/h400.woff2","font/h500.woff2","font/h700.woff2","img/icona-192.png","img/icona-512.png","img/logo.png","lib/pdf.min.js","lib/pdf.worker.min.js","manifest.webmanifest","porta.js?v=39049d7e","revoche.json","stile.css?v=39049d7e"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('sa-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==self.location.origin)return;
- // pagina, codice e revoche: prima la rete, poi la copia salvata
- if(e.request.mode==='navigate'||/\/(porta\.js|app\.bin|revoche\.json|stile\.css)$/.test(u.pathname))e.respondWith(fetch(e.request).then(r=>{if(r.ok){const c=r.clone();caches.open(V).then(x=>x.put(e.request.mode==='navigate'?'./':u.pathname,c))}return r}).catch(()=>caches.match(e.request.mode==='navigate'?'./':u.pathname)));
+ if(e.request.mode==='navigate'||u.pathname.endsWith('/revoche.json')){const k=e.request.mode==='navigate'?'./':'revoche.json';
+  e.respondWith(fetch(e.request.url,{cache:'no-cache'}).then(r=>{if(r.ok){const c=r.clone();e.waitUntil(caches.open(V).then(x=>x.put(k,c)))}return r}).catch(()=>caches.match(k)))}
  else e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))});
